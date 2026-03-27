@@ -1,6 +1,6 @@
 # Web Technologies - Exercise 3
 
-The third exercise is about styling, but also about semantic HTML and a new endpoint on the server. As usual, you find detailed information about these parts in the **Tasks** section below.
+The third exercise is about styling and responsive design, but also about semantic HTML and a new endpoint on the server. As usual, you find detailed information about these parts in the **Tasks** section below.
 
 To set up your working environment for the project, you will have to perform the same steps you already used in exercise 1 and 2. First, you **clone** the project and configure it in an IDE, then you **install** the project's dependencies. To do so, run 
 
@@ -60,53 +60,28 @@ Here's a first overview of the three tasks, details follow below:
 
     Then, using our knowledge about DOM manipulation, XMLHttpRequests, and server-side endpoints we dynamically add buttons to the `nav` element for the movie genres that exist.
 
+    This is our default layout, a mobile-first stack layout.
+
 2. In this task we are going to use CSS Grid Template Areas to change our layout to look like this:
 
     ![Styled structure of the page](images/structure-styled.svg "Styled structure of the page")
 
     This does not mean that we change the structure in our DOM, we are simply changing the layout using CSS!
 
+    This is our desktop layout, when the available space in the viewport gets wider.
+
     Also, we make the genre specific buttons (that we added in task 1) work.
-
-3. Finally, we lay out the contents of our elements using CSS Flexbox. We will center the content of the `header`, and lay out the contents of `nav`,`footer`, and `main` either horizontally or vertically.
-
-### Checking your implementation
-As usual, to check whether your implementation is working as expected you **run** Cypress end-to-end tests. These tests are the exact same tests used to assess your implementation once you push it to GitHub classroom. This time there are 11 of them, 2 of which already work. These two test whether the movie data on the server exists and is returned correctly from the `GET \movies` - in case you want to change the movie data 😊.
-
-To start the tests, run
-
-    npm run cypress
-
-As always, use the configured test specification file `cypress/e2e/assessment.cy.js` to run the tests.
-
-Here is the scheme of how the subtasks contribute to the tasks 1, 2, and 3:
-
-+ 0.1. (Already works) movie-model.js exports the movies object containing at least 3 movies
-+ 0.2. (Already works) GET endpoint /movies returns at least three correctly formatted movies
-+ 1.1. 'index.html' has specified semantic structure: **0.3 points**
-+ 1.2. GET endpoint /genres returns a sorted list of genres: **0.3 points**
-+ 1.3. Genres are added to the DOM correctly: **0.4 points**
-+ 2.1. 'body', 'header', 'nav', 'main' and 'footer' are styled with grid template areas: **0.5 points**
-+ 2.2. Genre buttons trigger loading and rendering of genre specific movies: **0.5 points**
-+ 3.1. 'h1' element is centered inside of 'header' element: **0.25 points**
-+ 3.2. Navigation buttons are below each other and have some gap: **0.25 points**
-+ 3.3. Movie 'article' elements are laid out using Flexbox: **0.25 points**
-+ 3.4. The footer's ul is a Flexbox container, its childs are centered vertically: **0.25 points**
+3. Finally, we lay out the contents of our elements using CSS Flexbox. You should use flexbox at least three times. For example, you can center the content of the `header`, and lay out the contents of `nav`,`footer`, and `main` either horizontally or vertically.
 
 ### Task 1: Structure the overview page using semantic HTML, add navigation to genre specific movies
 
-**1.1 In `index.html`.** Up until now, we added the `article` elements containing the movie data directly to the `body` element of our page. Now, we want this basic page structure to change.
+**1.1 In `index.html`.** We now want to add landmark elements to layout our application in broad strokes. This means that the basic page structure is going to change.
 
 Add the following elements with the specified content:
-* A `header` element containing an `h1` with some text to your liking, e.g. `My movies!`
-* A `nav` element containing an `h2` with the text `Genres` and an `ul`, in which we will later add the list items for the individual genres.
-* A `main` element, which for now is empty. In here we are going to add our movie `article` elements from now on instead of adding them to the `body`
-* A `footer` element containing an unordered list and five list items containing the following
-    * A copyright symbol (&copy;) and your title, e.g. `My Movies!`
-    * A separator to your liking, like &#8213;
-    * How to reach the author using email. Needs to include a link with a `mailto:` URL.
-    * Another separator, e.g., &#8213;
-    * A link to our UAS, e.g. `https://www.fh-campuswien.ac.at/` opening in a new browsing context
+* A `header` element that contains a text to your liking, e.g. `My movies!`
+* A `nav` element will contain the genres we retrieve from the server. No content yet.
+* A `main` element, which for now is empty. In here we will add the main content of our application, which is the list of movies.
+* A `footer` element that contains additional information about the page. This might be copyright information, your contact info or a link to our university's web page.
 
 After this task and for the time being, the page's elements will be laid out vertically and look something like this:
 
@@ -123,11 +98,11 @@ E.g., you have three movies in your model and these have genres
 
 Then for these movies your endpoints returns `["Action", "Adventure", "Comedy", "Drama", "Fantasy", "Romance"]`.
 
-**1.3. In `index.js`.** Add buttons to the `nav` for all genres. Include one for *all* movies.
+**1.3. In `index.js`.** Add buttons to the navigational area of your application for each of the genres. Also include one button for *all* movies.
 
-In 1.1., you added an unordered list to the `nav` element. When the `XMLHttpRequest` add the end of `index.js` returns the genres, add a list item (`li`) containing a button element (`button`) for each genre returned from the server. In addition, add a list item containing a button element for *all* the genres at the beginning of the list.
+In 1.1., you added a `nav` element to the application. Now make sure that when the genres are successfully loaded by the `XMLHttpRequest` add the end of `index.js`, you add them to the `nav` element dynamically. Make sure you pick an appropriate HTML element to represent the individual genres and use a button element (`button`) for each genre returned from the server. As already mentioned above, also add a button for *all* the genres at the beginning of the list.
 
-For the example above, e.g., the genres, "Action", "Adventure", "Comedy", "Drama", "Fantasy", and "Romance", you would add the following buttons:
+For the example from above, e.g., the genres, "Action", "Adventure", "Comedy", "Drama", "Fantasy", and "Romance", you would add the following buttons:
 * *All*: will load *all* movies
 * *Action*: will load movies with genre *Action*
 * *Adventure*: will load movies with genre *Adventure*
@@ -137,6 +112,8 @@ For the example above, e.g., the genres, "Action", "Adventure", "Comedy", "Drama
 
 Add click handlers to all buttons that call the function `loadMovies()`, which is already implemented in `index.js`. 
 
+Now, because the `onload` callback of the `XMLHttpRequest` at the end of `index.js` clicks the first button in the `nav` element (which should be the `All movies` button) the existing implementation will add the movies dynamically to the newly introduced `main` element. For rendering, we implemented the `appendMovie` functions that makes use of our `ElementBuilder`. You can keep this rendering, adapt it to your liking, or exchange it with your own rendering from the previous exercises.
+
 ### Task 2: Applying Grid Template Areas to lay out our overview page, make the genre buttons work
 
 **2.1. In `index.css`**. A Grid Container.
@@ -145,21 +122,21 @@ Laying out a container using Grid Template Areas is a three step process, both a
 
 1. We specify an element to be a Grid container and specify the areas the container will use. In project, the `body` element is the Grid container.
 
-    Specify the `display` property and the rows, columns and areas to correspond to the following layout:
+    Specify the `display` property and the rows, columns and areas to correspond roughly to the following layout:
 
     ![Columns and rows](images/grid-columns-and-rows.svg "Columns and rows")
 
-    **As areas use: `h` for `header`, `n` for `nav`, `m` for `main`, and `f` for `footer`**. 
+    The important thing is to make our `main` element grow when the viewport size changes. Test this in your browser by either resizing your browser window or using the Web Development tools. As areas you can use: `h` for `header`, `n` for `nav`, `m` for `main`, and `f` for `footer`, for example. 
 
 2. Now, assign the areas defined in the container in step 1 to the child elements of our container. These are `header`, `nav`, `main`, and `footer`.
 
-    When you finished this task, the look of the page will have already changed:
+    When you finished this task, the look of the page will have already changed to something like this:
 
     ![Laid out with grid](images/with-grid-layout.jpg "Laid out with grid")
 
 3. We want the footer to be visible always, for this to work we have to control how the `main` element behaves once its contents get to big to fit on the viewport. Set the `main` element's `overflow-y` property to `auto` to see the difference. 
 
-You will note that now there are two scrollbars at the right, one for the `main` element, one for the `body`. We will take care of that later.
+Finally, make the page responsive. What we would like to see is that on a smaller device, the layout is a **one-column stack layout**, and only on a wider screen we use the **grid area layout**. You will need to use a media query (`@media`) for this to work! Use a sensible breakpoint - that is the width at which your layout changes from one column stack layout to desktop layout - and test that your application responds accordingly.
 
 **2.2. In `index.js` and `server.js`.**
 Review the implementation of `loadMovies(...)` in `index.js` and pass on the genre given by the button click handler to the movie request. 
@@ -172,26 +149,16 @@ After this task, the page already will be fully functional. On to the layout!
 
 ### Task 3: Using Flexbox to lay out elements
 
-**3.1. In index.css.** Center the `h1` in the header.
-One of the use cases of the Flexbox is to center a single child element in its parent's box.
+In this task you are expected to use flexbox to lay out elements. Remember that flexbox is used to lay out elements in a row or column. Here are some ideas you could use flexbox for:
 
-Make the `header` a Flexbox container (`display` is `flex`) and specify the `justify-content` as well as the `align-items` to center the `h1` horizontally and vertically.
+  - One of the use cases of the Flexbox is to center a single child element in its parent's box. You could center the title in the header.
+  - You could also use Flexbox to layout the buttons in the `nav` element. You could add a gap in between them and stretch them, for example.
+  - In the `main` container, you could use `flex-wrap` to wrap the movies when space get smaller and experiment with gaps and other features of Flexbox.
+  - In the footer, you could layout the elements vertically.
 
-**3.2. In index.css.** Now, make the `ul` element in `nav` a Flexbox container, use the `nav>ul` child combinator selector.
+**Hint**: If you have an unnecessary scrollbar on the body element and want to get rid of it, try setting the body's `margin` to **0**, that should do it.
 
-Flexbox's default direction is `row`, set it to `column` for this container, in addition use a row gap of 4 to 8 pixels.
-
-**3.3. In index.css.** Next is the `main` container, which houses the movie `article` elements.
-
-We want it to be a Flexbox container as well, in this container we want the children to be wrapped, use `flex-wrap` to do so.
-
-Make the main element a flex container that wraps its children and that has row direction. 
-
-**3.4. In index.css.** Last, but not least. The footer's `ul` element.
-
-As a selector, again use a child combinator, `footer>ul`. Make sure to center the footer's elements horizontally and add a `column-gap` of 16 to 32 pixels.
-
-Now it's finally time to get rid of the unnecessary scrollbar of the body. Set the body's `margin` to **0**, that should do it.
+Your final result may look something like this:
 
 ![The final result](images/final.jpg "A screenshot of the final result")
 
