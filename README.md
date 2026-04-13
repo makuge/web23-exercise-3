@@ -52,7 +52,10 @@ Here is an overview of all the files:
 
 ## Tasks
 
-Here's a first overview of the three tasks, details follow below:
+### 🚨 Important: Reusing your work from Exercise 2 (strongly recommended)
+**Before you begin Exercise 3, bring over your implementation from Exercise 2. This includes the *HTML markup* you used, your *styling*, and possibly also your implementation of the *server-side endpoints*.**
+
+Now, let's tackle this new challenge! Here's a first overview of the three tasks, details follow below:
 
 1. Using HTML landmark elements we restructure our `body` to this:
 
